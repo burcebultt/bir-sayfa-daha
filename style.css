@@ -1,0 +1,44 @@
+/* Odanın renkleri, fontları ve ortak parçaları. Ana ekranın renkleri ana.css içinde. */
+:root {
+  --gece: #33241f;
+  --gece-derin: #261a17;
+  --gece-acik: #4a372f;
+  --lamba: #e3a65b;
+  --lamba-parlak: #f0bb78;
+  --krem: #f5ead8;
+  --sis: #cdbcab;
+  --karartma: 38 26 22; /* videonun üstündeki karartma, RGB */
+
+
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --kenar: clamp(1.25rem, 5vw, 5rem);
+  --yavas: 1.6s;
+  --yumusak: cubic-bezier(.22, .7, .25, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--gece-derin); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--gece); color: var(--krem); font: 400 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, p, ol { margin: 0; padding: 0; }
+h1, h2, h3, .buyuk-cumle { font-family: var(--serif); font-weight: 350; font-variation-settings: "SOFT" 60; letter-spacing: -.015em; text-wrap: balance; }
+video { display: block; width: 100%; height: 100%; object-fit: cover; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--lamba-parlak); outline-offset: 4px; }
+
+.ust { position: relative; display: flex; justify-content: space-between; align-items: center; padding: max(1.25rem, env(safe-area-inset-top)) var(--kenar) 1.25rem; }
+.marka { font: 400 1.375rem/1 var(--serif); color: inherit; text-decoration: none; padding: .7rem 0; }
+.giris { background: none; border: 0; padding: .7rem 0; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .35em; transition: text-decoration-color .6s; }
+.giris:hover { text-decoration-color: var(--lamba); }
+.dugme { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .75rem 1.75rem; border: 1px solid transparent; border-radius: 99px; font-weight: 500; line-height: 1.2; text-decoration: none; transition: background-color .7s, border-color .7s, color .7s; }
+.dolu { background: var(--lamba); color: var(--gece-derin); }
+.dolu:hover { background: var(--lamba-parlak); }
+.cam { background: rgb(var(--karartma) / .5); border-color: rgb(245 234 216 / .45); border-color: color-mix(in srgb, var(--krem) 45%, transparent); }
+.cam:hover, .cam.caliyor { border-color: var(--lamba); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
