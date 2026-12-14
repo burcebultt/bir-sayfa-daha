@@ -154,13 +154,34 @@
     });
   });
 
-  /* Odaya giriş */
+  /* Odaya giriş: kitap yazılmadan girilmez */
   var kitap = $('kitap');
+
+  function odayaGir(yer) {
+    location.href = 'oda.html?mekan=' + encodeURIComponent(yer) + '&kitap=' + encodeURIComponent(kitap.value.trim());
+  }
+  function kitapIste(not) {
+    $('kitap-uyari').textContent = not;
+    kitap.scrollIntoView({ block: 'center' });
+    kitap.focus({ preventScroll: true });
+  }
+
   $('form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var yer = document.querySelector('input[name="yer"]:checked').value;
-    var ad = kitap.value.trim();
-    location.href = 'oda.html?mekan=' + encodeURIComponent(yer) + (ad ? '&kitap=' + encodeURIComponent(ad) : '');
+    if (!kitap.value.trim()) { kitapIste('Odaya girmeden önce kitabının adını yaz.'); return; }
+    odayaGir(document.querySelector('input[name="yer"]:checked').value);
+  });
+  kitap.addEventListener('input', function () { $('kitap-uyari').textContent = ''; });
+
+  /* Mekân resimleri: kitap belliyse odaya girer, değilse yeri seçip kitabı sorar */
+  Array.prototype.forEach.call(document.querySelectorAll('.yer'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var yer = new URL(a.href).searchParams.get('mekan');
+      document.querySelector('input[name="yer"][value="' + yer + '"]').checked = true;
+      if (kitap.value.trim()) { odayaGir(yer); return; }
+      kitapIste(a.querySelector('.yer-ad').textContent.trim() + ' seçildi. Şimdi kitabının adını yaz.');
+    });
   });
 
   /* Daha önce geldiyse son kitabı ve yeri hazır dursun */

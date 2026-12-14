@@ -249,7 +249,8 @@
     <form id="form" novalidate>
       <h2 id="kitap-baslik">Bugün ne okuyorsun?</h2>
       <label class="alan" for="kitap">Kitabın adı</label>
-      <input id="kitap" type="text" maxlength="120" autocomplete="off" placeholder="Kürk Mantolu Madonna">
+      <input id="kitap" type="text" maxlength="120" autocomplete="off" placeholder="Örneğin Çalıkuşu" aria-describedby="kitap-uyari">
+      <p class="uyari" id="kitap-uyari" role="alert"></p>
       <fieldset>
         <legend class="alan">Nerede okuyacaksın?</legend>
         <div class="secenek">

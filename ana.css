@@ -111,6 +111,8 @@ nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
 .kitap input[type="text"] { width: 100%; padding: .35rem 0 .5rem; border: 0; border-bottom: 2px solid var(--murekkep); border-radius: 0; background: none; font: 500 clamp(1.4rem, 2.3vw, 2rem)/1.3 var(--serif); }
 .kitap input[type="text"]::placeholder { color: var(--soluk); opacity: .7; }
 .kitap input[type="text"]:focus { outline: 0; border-color: #b4532f; }
+.uyari { margin-top: .6rem; color: #9a3f1f; font-weight: 500; }
+.uyari:empty { display: none; }
 .secenek { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
 .secenek label { position: relative; }
 .secenek input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
